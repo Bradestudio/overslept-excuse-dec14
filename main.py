@@ -1,23 +1,28 @@
-"""Write the one-line oversleeping excuse for the make.fun bounty."""
+"""Write one funny overslept excuse to entry.txt (stdlib only, no network)."""
 
-from pathlib import Path
+import os
 
-LINE = (
-    "Sorry, my 7 a.m. alarm rang inside my dream, "
-    "so I snoozed it there and assumed that counted."
+EXCUSE = (
+    "Sorry I'm late: my alarm went off, I negotiated a five-minute "
+    "ceasefire, and somehow woke up two hours into the peace treaty."
 )
 
 
-def main() -> None:
+def write_entry(line):
     try:
-        output_dir = Path("/output")
-        output_dir.mkdir(parents=True, exist_ok=True)
-        (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+        os.makedirs("/output", exist_ok=True)
+        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+            fh.write(line)
     except OSError:
-        # Local fallback when /output is not writable outside the grader.
-        output_dir = Path("output")
-        output_dir.mkdir(parents=True, exist_ok=True)
-        (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+        os.makedirs("output", exist_ok=True)
+        with open("output/entry.txt", "w", encoding="utf-8") as fh:
+            fh.write(line)
+
+
+def main():
+    line = " ".join(EXCUSE.split()) + "\n"
+    write_entry(line)
+    print(line, end="")
 
 
 if __name__ == "__main__":
